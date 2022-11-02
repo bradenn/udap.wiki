@@ -21,6 +21,7 @@ Here are some previously defined ports and services:
 | UDAP    | 8327  |
 | WS      | 5058  |
 | Monitor | 3021  |
+| Haptic  | 80    |
 
 
 ### Authentication & Connection
@@ -35,21 +36,29 @@ Headers:
 Authorization: Bearer <token>
 ```
 
-### Sending
+## Types
+
+### Sending Data
+
+Regardless of the source of a data transmission, both sides should be able to read the following structure:
 
 | Key      | Type   | Description |
 |----------|--------|-------------|
 | id       | string | Id of the targeted element
 | target   | string | Type of the targeted element
-| operator | string | The intent of the packet (Update/Delete/Etc.)
+| operator | string | The intent of the packet (Update/Delete/Etc)
+| requested| number | The millisecond the request was sent
 | data     | any    | The payload of the packet (undefined or data)
+
+An example is provided below in the required format: `application/json`:
 
 ```json
 {
     "id": "",
-    "target": "",
-    "operator": "",
-    "data": ""
+    "target": "metadata",
+    "operator": "update",
+    "requested": "0",
+    "data": null
 }
 ```
 
